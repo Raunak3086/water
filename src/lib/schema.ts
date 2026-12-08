@@ -206,32 +206,33 @@ export function getProductsListJsonLd() {
 
   return {
     '@context': 'https://schema.org',
-    '@type': 'ItemList',
+    '@type': 'CollectionPage',
     name: 'RO Water Purifiers, Water Softeners & Commercial RO Plants in Aurangabad, Bihar',
     url: `${SITE_URL}/products`,
-    numberOfItems: allItems.length,
-    itemListElement: allItems.map((item, idx) => ({
-      '@type': 'ListItem',
-      position: idx + 1,
-      item: {
-        '@type': 'Product',
-        name: item.nameEn,
-        description: item.descEn,
-        category: item.category,
-        image: `${SITE_URL}${item.image}`,
-        brand: {
-          '@type': 'Brand',
-          name: BUSINESS_INFO.name,
-        },
-        offers: {
-          '@type': 'Offer',
-          availability: 'https://schema.org/InStock',
-          priceCurrency: 'INR',
-          seller: {
+    about: {
+      '@id': `${SITE_URL}/#business`,
+    },
+    mainEntity: {
+      '@type': 'OfferCatalog',
+      name: 'Envirotec Enterprises Water Purification & Softener Catalog',
+      numberOfItems: allItems.length,
+      itemListElement: allItems.map((item) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: `${item.nameEn} — Supply & Installation`,
+          description: item.descEn,
+          serviceType: item.category,
+          image: `${SITE_URL}${item.image}`,
+          provider: {
             '@id': `${SITE_URL}/#business`,
           },
+          areaServed: {
+            '@type': 'Place',
+            name: 'Aurangabad, Bihar, India',
+          },
         },
-      },
-    })),
+      })),
+    },
   };
 }
