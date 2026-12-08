@@ -1,32 +1,54 @@
 import type { MetadataRoute } from 'next';
+import { SERVICE_AREAS, SITE_URL } from '@/data/seoData';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://envirotecenterprises.online';
+  const lastModified = new Date('2026-12-08');
 
-  return [
+  const coreRoutes: MetadataRoute.Sitemap = [
     {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
+      url: SITE_URL,
+      lastModified,
+      changeFrequency: 'weekly',
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/products`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/repair`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    {
+      url: `${SITE_URL}/services`,
+      lastModified,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/repair`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/products`,
+      lastModified,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/service-areas`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/contact`,
+      lastModified,
       changeFrequency: 'monthly',
-      priority: 0.8,
+      priority: 0.85,
     },
   ];
+
+  const areaRoutes: MetadataRoute.Sitemap = SERVICE_AREAS.map((area) => ({
+    url: `${SITE_URL}/service-areas/${area.slug}`,
+    lastModified,
+    changeFrequency: 'monthly',
+    priority: 0.85,
+  }));
+
+  return [...coreRoutes, ...areaRoutes];
 }

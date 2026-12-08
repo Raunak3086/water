@@ -33,12 +33,12 @@ export const translations = {
     hi: 'औरंगाबाद का भरोसेमंद',
   },
   heroTitleHighlight: {
-    en: 'RO, Water Purifier & Softener',
-    hi: 'आरओ, वाटर प्यूरीफायर एवं सॉफ्टनर',
+    en: 'RO Repair Shop, Water Purifier & Softener',
+    hi: 'आरओ रिपेयर शॉप, वाटर प्यूरीफायर एवं सॉफ्टनर',
   },
   heroTitle2: {
-    en: 'Experts',
-    hi: 'विशेषज्ञ',
+    en: 'Service Center',
+    hi: 'सर्विस सेंटर',
   },
   heroSubtitle: {
     en: 'Sales • Installation • Repair • AMC — for Home, Commercial & Industrial',
